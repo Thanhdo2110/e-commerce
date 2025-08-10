@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html th:replace="~{layout :: layout(~{::title}, ~{::div})}" xmlns:th="http://www.thymeleaf.org">
+<title th:text="${product.productName}">Chi tiết sản phẩm</title>
+
+<div>
+    <h1 th:text="${product.productName}"></h1>
+    <p><strong>Mô tả:</strong> <span th:text="${product.description}"></span></p>
+    <p><strong>Giá:</strong> <span th:text="${product.price} + ' VND'"></span></p>
+    <p><strong>Số lượng tồn:</strong> <span th:text="${product.stock}"></span></p>
+    <p><strong>Thể loại:</strong> <span th:text="${product.category.categoryName}"></span></p>
+
+    <a href="/" class="btn btn-secondary">Quay lại</a>
+</div>
+</html>
