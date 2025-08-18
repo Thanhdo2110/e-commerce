@@ -24,6 +24,7 @@ public class ProductService {
     }
 
     public List<Product> getProductByCategory(int categoryId) {
+
         return productRepository.findByCategoryId(categoryId);
     }
 
@@ -33,6 +34,7 @@ public class ProductService {
     }
 
     public List<Product> searchProduct(String keyworld){
+
         return productRepository.searchByName(keyworld);
     }
 

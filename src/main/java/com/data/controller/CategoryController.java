@@ -1,14 +1,10 @@
 package com.data.controller;
 
-
-import com.data.entity.Account;
 import com.data.entity.Category;
 import com.data.service.CategoryService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -17,22 +13,23 @@ import java.util.List;
 import java.util.Optional;
 
 @Controller
+@RequestMapping("/categories")
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 public class CategoryController {
 
     CategoryService categoryService;
 
-    @GetMapping
+    @GetMapping("")
     public String list(Model model) {
         List<Category> categories = categoryService.getAllCategory();
         model.addAttribute("categories", categories);
-        return "CategoryList";
+        return "category/CategoryList";
     }
 
     @GetMapping("/add")
     public String add() {
-        return "CategoryAdd";
+        return "category/CategoryAdd";
     }
 
     @PostMapping("/save")
@@ -50,7 +47,7 @@ public class CategoryController {
             return "redirect:/categories";
         }
         model.addAttribute("category", opCategory.get());
-        return "CategoryEdit";
+        return "category/CategoryEdit";
     }
 
     @PostMapping("/update/{id}")
@@ -67,7 +64,10 @@ public class CategoryController {
 
     @GetMapping("/delete/{id}")
     public String delete(@PathVariable int id) {
-        categoryService.deleteCategory(id);
+        Optional<Category> opCategory = categoryService.findById(id);
+        if (opCategory.isPresent()) {
+            categoryService.deleteCategory(id);
+        }
         return "redirect:/categories";
     }
 }

@@ -18,12 +18,13 @@ import java.util.List;
 @Controller
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-public class HomeeController {
+public class HomeController {
+
     ProductService productService;
 
     CategoryService categoryService;
 
-    @GetMapping("i")
+    @GetMapping("/")
     public String home(Model model, @RequestParam(required = false) Integer categoryId, @RequestParam(required = false) String keyword) {
         model.addAttribute("categories", categoryService.getAllCategory());
         if (keyword != null) {
@@ -33,6 +34,6 @@ public class HomeeController {
         } else {
             model.addAttribute("products", productService.getAllProduct());
         }
-        return "indexx";
+        return "index";
     }
 }

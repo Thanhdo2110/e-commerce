@@ -1,5 +1,6 @@
 package com.data.controller;
 
+import com.data.entity.Product;
 import com.data.service.CategoryService;
 import com.data.service.ProductService;
 import lombok.AccessLevel;
@@ -18,18 +19,15 @@ import javax.swing.text.html.parser.Entity;
 @RequiredArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE,makeFinal = true)
 public class ProductController {
-    @Autowired
+
     ProductService productService;
 
-    @Autowired
     CategoryService categoryService;
 
-    @GetMapping("/products/{id}")
-    public String productDetail(Model model , @PathVariable int id){
-        return productService.getProductById(id).map(product -> {
-            model.addAttribute("product" ,product);
-                    return "product-detail";
-        })
-                .orElse("redirect:/");
+    @GetMapping("/product/{id}")
+    public String detail(@PathVariable int id, Model model) {
+        Product product = productService.getProductById(id).orElse(null);
+        model.addAttribute("product", product);
+        return "product/Detail";
     }
 }

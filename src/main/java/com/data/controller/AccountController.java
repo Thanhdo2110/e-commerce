@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -25,25 +24,17 @@ public class AccountController {
 
     @GetMapping("account-list")
     public String findAll(Model model) {
-        model.addAttribute("name", "Nguyễn nam");
-        model.addAttribute("age", 18);
-        model.addAttribute("address", "HN");
-        model.addAttribute("birthday", new Date());
-
         List<Account> accounts = accountService.findAll();
         model.addAttribute("accounts", accounts);
-
         return "AccountList";
     }
 
     @GetMapping("account-delete/{id}")
     public String delete(@PathVariable int id) {
         Optional<Account> opAccount = accountService.findById(id);
-
         if (opAccount.isEmpty()) {
             return "redirect:/account-list";
         }
-
         accountService.delete(opAccount.get());
         return "redirect:/account-list";
     }
@@ -61,18 +52,17 @@ public class AccountController {
         account.setUsername(username);
         account.setPassword(password);
         account.setFullName(fullName);
-
         accountService.save(account);
-
         return "redirect:/account-list";
     }
 
     @GetMapping("account-edit/{id}")
-    public String edit(@PathVariable int id,
-                       Model model) {
-        Account account = accountService.findById(id).get();
-        model.addAttribute("account", account);
-
+    public String edit(@PathVariable int id, Model model) {
+        Optional<Account> opAccount = accountService.findById(id);
+        if (opAccount.isEmpty()) {
+            return "redirect:/account-list";
+        }
+        model.addAttribute("account", opAccount.get());
         return "AccountEdit";
     }
 
@@ -81,14 +71,15 @@ public class AccountController {
                          @RequestParam String username,
                          @RequestParam String password,
                          @RequestParam String fullName) {
-
-        Account account = accountService.findById(id).get();
+        Optional<Account> opAccount = accountService.findById(id);
+        if (opAccount.isEmpty()) {
+            return "redirect:/account-list";
+        }
+        Account account = opAccount.get();
         account.setUsername(username);
         account.setPassword(password);
         account.setFullName(fullName);
-
         accountService.save(account);
-
         return "redirect:/account-list";
     }
 }

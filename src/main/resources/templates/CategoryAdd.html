@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Category Add</title>
+  <link rel="stylesheet" href="/bootstrap/bootstrap.min.css">
+  <script src="/bootstrap/bootstrap.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+  <h4>Category Add</h4>
+  <a href="/categories" class="btn btn-secondary btn-sm">Back to List</a>
+  <br><br>
+
+  <form action="/categories/save" method="post">
+    <div>
+      <label for="categoryName">Category Name</label>
+      <input type="text" id="categoryName" name="categoryName" class="form-control form-control-sm" />
+    </div>
+    <br>
+    <div>
+      <input type="submit" value="Save" class="btn btn-success" />
+    </div>
+  </form>
+</div>
+
+</body>
+</html>
