@@ -28,6 +28,6 @@ public class ProductController {
     public String detail(@PathVariable int id, Model model) {
         Product product = productService.getProductById(id).orElse(null);
         model.addAttribute("product", product);
-        return "product/Detail";
+        return "ProductDetail";
     }
 }

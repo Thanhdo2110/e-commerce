@@ -21,9 +21,9 @@
             <p><strong>Thể loại:</strong> <span th:text="${product.category.categoryName}">Điện thoại</span></p>
 
             <div class="mt-4">
-                <a href="/" class="btn btn-secondary">Quay lại</a>
-                <a href="#" class="btn btn-success">Mua ngay</a>
-                <a href="#" class="btn btn-warning">Thêm vào giỏ hàng</a>
+                <a th:href="@{/}" class="btn btn-secondary">Quay lại</a>
+                <a th:href="@{/checkout/{id}(id=${product.id})}" class="btn btn-success">Mua ngay</a>
+                <a th:href="@{/cart/add/{id}(id=${product.id})}" class="btn btn-warning">Thêm vào giỏ hàng</a>
             </div>
         </div>
     </div>

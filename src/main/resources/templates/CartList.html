@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Category List</title>
+  <link rel="stylesheet" href="/bootstrap/bootstrap.min.css">
+  <script src="/bootstrap/bootstrap.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+  <h4>Category List</h4>
+  <a href="/categories/add" class="btn btn-primary btn-sm">Add</a>
+  <br><br>
+
+  <table class="table table-striped table-hover table-bordered">
+    <thead>
+    <tr>
+      <th>Id</th>
+      <th>Category Name</th>
+      <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="category : ${categories}">
+      <td th:text="${category.id}">Id</td>
+      <td th:text="${category.categoryName}">Category Name</td>
+      <td>
+        <a class="btn btn-outline-info btn-sm" th:href="@{/categories/edit/{id}(id=${category.id})}">Edit</a>
+        <a class="btn btn-outline-danger btn-sm"
+           th:href="@{/categories/delete/{id}(id=${category.id})}"
+           onclick="return confirm('Are you sure you want to delete this category?')">Delete</a>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
